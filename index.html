@@ -4,6 +4,11 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Kuri Iti — Tienda online</title>
+<script>
+  /* TEMA NAVIDEÑO: pon false para volver al diseño normal de la tienda */
+  var TEMA_NAVIDAD = true;
+  if (TEMA_NAVIDAD) document.documentElement.classList.add('navidad');
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Work+Sans:wght@400;500;600;700&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <style>
@@ -79,6 +84,8 @@
     background:var(--gold);transition:width .25s ease;
   }
   .navlinks a:hover::after{width:100%;}
+  .ig-link{display:flex;align-items:center;gap:6px;color:var(--gold-deep)!important;font-weight:600;}
+  .ig-link::after{display:none;}
   .cart-btn{
     display:flex;align-items:center;gap:8px;
     background:var(--ink);color:var(--bone-soft);
@@ -112,6 +119,7 @@
     font-size:clamp(2.3rem, 5vw, 3.6rem);
     line-height:1.05;
     margin-bottom:20px;
+    text-wrap:balance;
   }
   .hero h1 em{
     font-style:normal;color:var(--gold-deep);
@@ -134,6 +142,32 @@
     font-weight:600;font-size:.95rem;
   }
   .btn-ghost:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+  .btn-buy{
+    display:inline-flex;align-items:center;gap:9px;
+    color:var(--ink);
+    background:linear-gradient(135deg, var(--gold), var(--gold-deep));
+    box-shadow:0 14px 30px rgba(156,111,34,.4);
+  }
+  .btn-buy:hover{background:linear-gradient(135deg, var(--gold-deep), var(--gold-deep));}
+  .hero-ig{
+    display:inline-flex;align-items:center;gap:8px;
+    margin-top:22px;font-size:.88rem;color:#5c5343;
+    padding:8px 14px;border:1px solid var(--line);border-radius:999px;
+    background:var(--bone-soft);
+  }
+  .hero-ig:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+  .hero-ig strong{color:var(--gold-deep);}
+  .ig-banner{
+    display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap;
+    background:linear-gradient(135deg, #2d4a44, var(--teal));
+    color:var(--bone-soft);border-radius:20px;padding:40px 44px;
+  }
+  .ig-banner .eyebrow{color:#c9e2dc;}
+  .ig-banner .eyebrow::before{background:#c9e2dc;}
+  .ig-banner h2{color:var(--bone-soft);font-size:clamp(1.4rem,3vw,1.9rem);}
+  .ig-banner p{color:#d7e6e2;margin-top:8px;max-width:38ch;font-size:.95rem;}
+  .ig-banner strong{color:#f0cf88;}
+  .ig-banner:hover .btn-buy{background:linear-gradient(135deg, var(--gold-deep), var(--gold-deep));}
 
   .hero-art{
     position:relative;aspect-ratio:1/1;border-radius:24px;
@@ -143,8 +177,9 @@
     display:flex;align-items:center;justify-content:center;
     box-shadow:var(--shadow);
   }
+  .coin-wrap{position:relative;z-index:1;width:46%;}
   .hero-art .coin-big{
-    width:46%;aspect-ratio:1/1;border-radius:50%;
+    width:100%;aspect-ratio:1/1;border-radius:50%;
     background:radial-gradient(circle at 32% 28%, #f6dd9e, var(--gold) 55%, var(--gold-deep) 100%);
     box-shadow: inset 0 0 0 2px rgba(0,0,0,.1), 0 20px 40px rgba(0,0,0,.25);
     display:flex;align-items:center;justify-content:center;
@@ -172,7 +207,9 @@
   .section-head p{color:#5c5343;max-width:48ch;margin-top:8px;font-size:.95rem;}
 
   /* ---------- Category tabs ---------- */
-  .tabs{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:30px;}
+  .tabs{margin-bottom:30px;}
+  .tab-row{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .tab-row.sub .tab{font-size:.78rem;padding:7px 14px;}
   .tab{
     padding:9px 18px;border-radius:999px;border:1.5px solid var(--line);
     background:var(--bone-soft);font-size:.85rem;font-weight:600;color:#5c5343;
@@ -194,7 +231,7 @@
   }
   .card:hover{transform:translateY(-4px);box-shadow:var(--shadow);}
   .card .thumb{
-    aspect-ratio:1/1;width:100%;object-fit:cover;background:var(--bone);
+    aspect-ratio:3/4;width:100%;object-fit:cover;background:var(--bone);
   }
   .card .info{padding:16px 16px 18px;display:flex;flex-direction:column;gap:8px;flex:1;}
   .card .cat{
@@ -207,27 +244,35 @@
     color:var(--gold-deep);margin-top:auto;
   }
   .add-btn{
-    margin-top:6px;width:100%;
-    background:var(--ink);color:var(--bone-soft);
-    border:none;border-radius:8px;padding:11px;
-    font-weight:600;font-size:.85rem;
+    margin-top:2px;width:100%;
+    background:transparent;color:var(--ink);
+    border:1.5px solid var(--line);border-radius:8px;padding:10px;
+    font-weight:600;font-size:.82rem;
     display:flex;align-items:center;justify-content:center;gap:6px;
+    order:2;
   }
-  .add-btn:hover{background:var(--gold-deep);}
-  .add-btn.added{background:var(--teal);}
+  .add-btn:hover{border-color:var(--gold-deep);color:var(--gold-deep);}
+  .add-btn.added{background:var(--teal);color:#fff;border-color:var(--teal);}
+  .add-btn.add-btn-primary{
+    background:var(--ink);color:var(--bone-soft);border-color:var(--ink);
+    padding:13px;font-size:.9rem;
+  }
+  .add-btn.add-btn-primary:hover{background:var(--gold-deep);border-color:var(--gold-deep);color:#fff;}
   .mp-btn{
     margin-top:6px;width:100%;
     background:#009ee3;color:#fff;
-    border:none;border-radius:8px;padding:11px;
-    font-weight:600;font-size:.85rem;
-    display:flex;align-items:center;justify-content:center;gap:6px;
+    border:none;border-radius:8px;padding:13px;
+    font-weight:700;font-size:.9rem;
+    display:flex;align-items:center;justify-content:center;gap:7px;
+    box-shadow:0 10px 22px rgba(0,158,227,.3);
+    order:1;
   }
   .mp-btn:hover{background:#0086c3;}
 
   /* ---------- Sobre / contacto ---------- */
   .about{
     background:var(--ink);color:var(--bone-soft);
-    border-radius:24px;margin:0 24px;padding:56px 40px;
+    border-radius:24px;margin:0 auto;padding:56px 40px;
     display:grid;grid-template-columns:1fr 1fr;gap:40px;
   }
   .about h2{color:var(--bone-soft);font-size:clamp(1.5rem,3vw,2rem);margin-bottom:14px;}
@@ -273,9 +318,8 @@
     background:var(--bone-soft);z-index:70;
     transform:translateX(100%);transition:transform .3s ease;
     display:flex;flex-direction:column;
-    box-shadow:-20px 0 50px rgba(0,0,0,.25);
   }
-  .drawer.open{transform:translateX(0);}
+  .drawer.open{transform:translateX(0);box-shadow:-20px 0 50px rgba(0,0,0,.25);}
   .drawer-head{
     padding:22px 24px;border-bottom:1px solid var(--line);
     display:flex;align-items:center;justify-content:space-between;
@@ -307,18 +351,126 @@
   .subtotal-row .label{font-size:.85rem;color:#5c5343;}
   .subtotal-row .amount{font-family:'JetBrains Mono',monospace;font-size:1.3rem;font-weight:600;}
   .wa-checkout{
-    width:100%;background:#1f7a4d;color:#fff;border:none;border-radius:10px;
-    padding:15px;font-weight:700;font-size:.95rem;
+    width:100%;background:transparent;color:var(--ink);border:1.5px solid var(--line);border-radius:10px;
+    padding:13px;font-weight:600;font-size:.88rem;margin-top:10px;
     display:flex;align-items:center;justify-content:center;gap:8px;
   }
-  .wa-checkout:hover{background:#175f3c;}
-  .wa-checkout:disabled{background:#b8ae9a;cursor:not-allowed;}
+  .wa-checkout:hover{border-color:#1f7a4d;color:#1f7a4d;}
+  .wa-checkout:disabled{color:#b8ae9a;border-color:var(--line);cursor:not-allowed;}
+  .mp-checkout{
+    width:100%;background:#009ee3;color:#fff;border:none;border-radius:10px;
+    padding:17px;font-weight:700;font-size:1rem;
+    display:flex;align-items:center;justify-content:center;gap:8px;
+    box-shadow:0 12px 26px rgba(0,158,227,.32);
+  }
+  .mp-checkout:hover{background:#0086c3;}
+  .mp-checkout:disabled{background:#b8ae9a;box-shadow:none;cursor:not-allowed;}
+  .checkout-note{font-size:.72rem;color:#8a8270;text-align:center;margin-top:10px;line-height:1.4;}
 
   @media (max-width:860px){
     .hero .wrap{grid-template-columns:1fr;}
-    .hero-art{order:-1;max-width:320px;margin:0 auto;}
-    .about{grid-template-columns:1fr;padding:36px 24px;margin:0 16px;}
+    .hero-art{order:-1;width:100%;max-width:320px;margin:0 auto;}
+    .about{grid-template-columns:1fr;padding:36px 24px;margin:0;}
     .navlinks{display:none;}
+  }
+
+
+  /* ============================================================
+     TEMA NAVIDEÑO — todo lo festivo cuelga de la clase "navidad".
+     Para apagarlo, cambia TEMA_NAVIDAD a false en el <head>.
+     ============================================================ */
+  :root{
+    --pine:#1f5a45; --pine-deep:#143d2f;
+    --cranberry:#a3282f; --cranberry-deep:#82202a;
+    --snow:#fbf8f2;
+  }
+  .navidad .sin-navidad{display:none;}
+  .solo-navidad{display:none;}
+  .navidad .solo-navidad{display:inline;}
+
+  /* franja superior */
+  .xmas-bar{display:none;}
+  .navidad .xmas-bar{
+    display:block;background:var(--pine-deep);color:#f3ead6;
+    text-align:center;font-size:.8rem;letter-spacing:.02em;padding:9px 16px;
+  }
+  .xmas-bar strong{color:#f0cf88;font-weight:600;}
+
+  /* guirnalda de luces colgando del header */
+  .garland{display:none;}
+  .navidad .garland{
+    display:block;position:absolute;left:0;right:0;top:100%;height:44px;
+    pointer-events:none;overflow:hidden;
+  }
+  .garland svg{display:block;}
+  .garland .wire{fill:none;stroke:#2a3d33;stroke-width:1.6;}
+  .garland .bulb{animation:twinkle 2.6s ease-in-out infinite;}
+  .garland .glow{opacity:.34;}
+  @keyframes twinkle{0%,100%{opacity:1;}50%{opacity:.72;}}
+
+  /* nieve (solo sobre fondos oscuros) */
+  .snow{display:none;}
+  .navidad .snow{
+    display:block;position:absolute;inset:0;overflow:hidden;
+    pointer-events:none;border-radius:inherit;z-index:0;
+  }
+  .snow i{
+    position:absolute;top:-12px;background:#fff;border-radius:50%;
+    animation:snowfall linear infinite;will-change:transform;
+  }
+  @keyframes snowfall{
+    from{transform:translate3d(0,0,0);}
+    to{transform:translate3d(var(--drift,18px),var(--fall,420px),0);}
+  }
+
+  /* gorro navideño sobre la moneda */
+  .santa-hat{display:none;}
+  .navidad .santa-hat{
+    display:block;position:absolute;width:80%;left:-9%;top:-34%;
+    transform:rotate(-14deg);transform-origin:50% 100%;z-index:2;
+    filter:drop-shadow(0 8px 10px rgba(0,0,0,.28));
+  }
+
+  /* paleta */
+  .xmas-section{display:none;}
+  .navidad .xmas-section{display:block;background:linear-gradient(180deg,rgba(31,90,69,.07),transparent);}
+  .card{position:relative;}
+  .gift-tag{position:absolute;top:10px;left:10px;z-index:2;background:var(--cranberry);color:#fff;font-size:.72rem;font-weight:700;padding:4px 10px;border-radius:999px;}
+  .navidad .gift-tag{display:inline-block;}
+  .navidad .cart-btn{background:var(--cranberry);}
+  .navidad .cart-btn:hover{background:var(--cranberry-deep);}
+  .navidad .tab.active{background:var(--pine);border-color:var(--pine);}
+  .navidad .card .cat{color:var(--pine);}
+  .navidad .card:hover{border-color:rgba(31,90,69,.4);}
+  .navidad .add-btn.add-btn-primary{background:var(--pine);border-color:var(--pine);}
+  .navidad .add-btn.add-btn-primary:hover{background:var(--cranberry);border-color:var(--cranberry);}
+  .navidad .add-btn.added{background:var(--pine);border-color:var(--pine);}
+  .navidad .thread{
+    height:6px;opacity:.9;
+    background:repeating-linear-gradient(135deg,var(--cranberry) 0 9px,var(--snow) 9px 18px);
+  }
+  .navidad .hero-art{
+    overflow:hidden;
+    background:
+      radial-gradient(circle at 30% 25%, rgba(240,207,136,.32), transparent 55%),
+      linear-gradient(155deg, var(--pine) 0%, var(--pine-deep) 100%);
+  }
+  .navidad .ig-banner{
+    position:relative;overflow:hidden;
+    background:linear-gradient(135deg,var(--cranberry-deep),var(--cranberry));
+  }
+  .navidad .ig-banner .eyebrow{color:#f6d9d6;}
+  .navidad .ig-banner .eyebrow::before{background:#f6d9d6;}
+  .navidad .ig-banner p{color:#f8e4e1;}
+  .navidad .about{position:relative;overflow:hidden;background:var(--pine-deep);}
+  .navidad .ig-banner > *:not(.snow),
+  .navidad .about > *:not(.snow){position:relative;z-index:1;}
+
+  @media (max-width:860px){
+    .navidad .garland{height:40px;}
+  }
+  @media (prefers-reduced-motion: reduce){
+    .garland .bulb{animation:none;}
   }
 
   :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
@@ -329,12 +481,19 @@
 </head>
 <body>
 
+<div class="xmas-bar"><strong>Especial Navidad</strong> · Compra online y coordina tu entrega por WhatsApp</div>
+
 <header>
+  <div class="garland" id="garland" aria-hidden="true"></div>
   <div class="nav">
     <div class="logo"><span class="coin">K</span> Kuri Iti</div>
     <nav class="navlinks">
       <a href="#catalogo">Catálogo</a>
       <a href="#sobre">Contacto</a>
+      <a href="https://instagram.com/kuri.iti" target="_blank" rel="noopener" class="ig-link" aria-label="Instagram de Kuri Iti">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        @kuri.iti
+      </a>
     </nav>
     <button class="cart-btn" id="openCart" aria-label="Abrir carrito">
       🛍️ Carrito <span class="cart-count" id="cartCount">0</span>
@@ -345,25 +504,44 @@
 <section class="hero">
   <div class="wrap">
     <div>
-      <div class="eyebrow">Tienda online</div>
-      <h1>Todo lo que buscas,<br><em>en un solo lugar.</em></h1>
-      <p>En Kuri Iti encuentras productos para el día a día, elegidos con cuidado. Arma tu pedido y coordina la entrega directo por WhatsApp.</p>
+      <div class="eyebrow"><span class="sin-navidad">Tienda online</span><span class="solo-navidad">Especial Navidad</span></div>
+      <h1><span class="sin-navidad">Todo lo que buscas,<br><em>en un solo lugar.</em></span><span class="solo-navidad">Encuentra el regalo<br><em>para esta Navidad.</em></span></h1>
+      <p><span class="sin-navidad">En Kuri Iti encuentras productos para el día a día, elegidos con cuidado. </span><span class="solo-navidad">Productos para regalar y regalarte esta Navidad. </span>Compra online y paga seguro con Mercado Pago, o coordina tu pedido directo por WhatsApp.</p>
       <div class="hero-ctas">
-        <a href="#catalogo" class="btn-primary">Ver catálogo</a>
+        <a href="#catalogo" class="btn-primary btn-buy">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3h2l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.6L21 8H6"/><circle cx="9.5" cy="20.5" r="1.2"/><circle cx="17" cy="20.5" r="1.2"/></svg>
+          Comprar online
+        </a>
         <a href="https://wa.me/56976792969?text=Hola%20Kuri%20Iti%2C%20quiero%20consultar%20por%20un%20producto" target="_blank" rel="noopener" class="btn-ghost">Consultar por WhatsApp</a>
       </div>
+      <a href="https://instagram.com/kuri.iti" target="_blank" rel="noopener" class="hero-ig">
+        <svg viewBox="0 0 24 24" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+        Síguenos en Instagram — <strong>@kuri.iti</strong>
+      </a>
     </div>
-    <div class="hero-art"><div class="coin-big">KI</div></div>
+    <div class="hero-art"><div class="snow" aria-hidden="true"></div><div class="coin-wrap"><svg class="santa-hat" viewBox="0 0 232 134" aria-hidden="true"><path d="M28,108 C30,54 76,14 136,14 C176,14 202,40 212,74 L196,108 Z" fill="#c9302c"/><path d="M136,14 C176,14 202,40 212,74 L196,108 L152,108 C174,72 162,36 136,14 Z" fill="#8f1f26" opacity=".55"/><rect x="12" y="92" width="200" height="38" rx="19" fill="#fbf8f2"/><circle cx="214" cy="76" r="18" fill="#fbf8f2"/></svg><div class="coin-big">KI</div></div></div>
   </div>
 </section>
 
 <div class="thread"></div>
 
+<section class="block xmas-section" id="regalos">
+  <div class="wrap">
+    <div class="section-head">
+      <div>
+        <h2>🎁 Regalos de Navidad</h2>
+        <p>Chapitas de tus equipos y artistas favoritos: el detalle perfecto para regalar.</p>
+      </div>
+    </div>
+    <div class="grid" id="xmasGrid"></div>
+  </div>
+</section>
+
 <section class="block" id="catalogo">
   <div class="wrap">
     <div class="section-head">
       <div>
-        <h2>Catálogo</h2>
+        <h2><span class="sin-navidad">Catálogo</span><span class="solo-navidad">Catálogo de Navidad</span></h2>
         <p>Filtra por categoría o revisa todo lo disponible. Los precios se actualizan según stock.</p>
       </div>
     </div>
@@ -374,8 +552,26 @@
 
 <div class="thread"></div>
 
+<section class="block" style="padding-top:0;padding-bottom:0;">
+  <a href="https://instagram.com/kuri.iti" target="_blank" rel="noopener" class="ig-banner wrap">
+    <div class="snow" aria-hidden="true"></div>
+    <div class="ig-banner-text">
+      <span class="eyebrow" style="margin-bottom:6px;">Novedades primero</span>
+      <h2>Síguenos en Instagram</h2>
+      <p>Fotos nuevas, lanzamientos y promociones antes que nadie — todo en <strong>@kuri.iti</strong>.</p>
+    </div>
+    <span class="btn-primary btn-buy" style="pointer-events:none;">
+      <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r="1"/></svg>
+      Ir a @kuri.iti
+    </span>
+  </a>
+</section>
+
+<div class="thread"></div>
+
 <section class="block" id="sobre">
   <div class="about wrap" style="max-width:1132px;">
+    <div class="snow" aria-hidden="true"></div>
     <div>
       <h2>Escríbenos</h2>
       <p>¿Tienes dudas sobre un producto, stock o despacho? Contáctanos directo — respondemos por WhatsApp, correo o Instagram.</p>
@@ -397,7 +593,7 @@
   </div>
 </section>
 
-<footer>© <span id="year"></span> Kuri Iti. Todos los derechos reservados.</footer>
+<footer><span class="solo-navidad">Felices fiestas desde Kuri Iti · </span>© <span id="year"></span> Kuri Iti · <a href="https://instagram.com/kuri.iti" target="_blank" rel="noopener" style="color:var(--gold-deep);font-weight:600;">@kuri.iti</a> · Todos los derechos reservados.</footer>
 
 <!-- Botón flotante de WhatsApp -->
 <a class="wa-float" href="https://wa.me/56976792969?text=Hola%20Kuri%20Iti%2C%20tengo%20una%20consulta" target="_blank" rel="noopener" aria-label="Consultar por WhatsApp">
@@ -416,11 +612,11 @@
     <div class="subtotal-row">
       <span class="label">Subtotal</span>
       <span class="amount mono" id="subtotal">$0</span>
-         </div>
-      <button class="wa-checkout" id="waCheckout" disabled>Enviar pedido por WhatsApp</button>
-      <button class="mp-checkout" id="mpCheckout" disabled>Pagar todo con Mercado Pago</button>
-      <div class="checkout-note">El pago con Mercado Pago se procesa de forma segura fuera de este sitio.</div>
     </div>
+    <button class="mp-checkout" id="mpCheckout" disabled>Pagar todo con Mercado Pago</button>
+    <div class="checkout-note">Pago seguro fuera de este sitio · tarjetas, transferencia y más</div>
+    <button class="wa-checkout" id="waCheckout" disabled>o coordinar por WhatsApp</button>
+  </div>
 </aside>
 
 <script>
@@ -430,64 +626,121 @@ document.getElementById('year').textContent = new Date().getFullYear();
    CATALOGO DE PRODUCTOS — edita esta lista.
    - name: nombre del producto
    - price: precio en pesos (número, sin puntos)
-   - cat: categoría (crea las que quieras, se generan los filtros solos)
-   - img: URL de la foto. Reemplaza por el link de tu foto real
-     (por ejemplo subiendo la imagen a Imgur o Google Drive y
-     copiando el link público). Mientras tanto se ve un marcador.
+   - path: categoría y subcategorías, de la más general a la más
+     específica, por ejemplo ["Deporte","Camiseta","Camisetas fútbol chileno"].
+     Los filtros de la tienda se generan solos a partir de esto.
+     Puedes usar 1, 2 o 3 niveles.
+   - img: nombre del archivo de la foto, subido junto a index.html (ej: "mi-foto.jpg")
+     o un link completo a una imagen en internet.
+   - xmas: true  -> el producto aparece también en la sección "Regalos de Navidad".
    - mpLink: (opcional) el link de pago de Mercado Pago para ESE
      producto. Lo generas en mercadopago.cl > Link de pago.
      Si lo dejas vacío (""), no aparece el botón de pago directo
      y el producto solo se puede agregar al carrito para
      consultar por WhatsApp.
    ============================================================ */
+/* Precio de todas las chapitas (CAMBIALO por el precio real, en pesos). */
+const PRECIO_CHAPITA = 2000;
+
 const PRODUCTS = [
-  { id:1, name:"Producto de ejemplo 1", price:9990,  cat:"Hogar",       img:"https://placehold.co/600x600/efe6d4/9c6f22?font=raleway&text=Foto%201", mpLink:"" },
-  { id:2, name:"Producto de ejemplo 2", price:14990, cat:"Hogar",       img:"https://placehold.co/600x600/efe6d4/33635b?font=raleway&text=Foto%202", mpLink:"" },
-  { id:3, name:"Producto de ejemplo 3", price:5990,  cat:"Accesorios",  img:"https://placehold.co/600x600/efe6d4/a24e36?font=raleway&text=Foto%203", mpLink:"" },
-  { id:4, name:"Producto de ejemplo 4", price:12990, cat:"Accesorios",  img:"https://placehold.co/600x600/efe6d4/9c6f22?font=raleway&text=Foto%204", mpLink:"" },
-  { id:5, name:"Producto de ejemplo 5", price:7990,  cat:"Variedades",  img:"https://placehold.co/600x600/efe6d4/33635b?font=raleway&text=Foto%205", mpLink:"" },
-  { id:6, name:"Producto de ejemplo 6", price:19990, cat:"Variedades",  img:"https://placehold.co/600x600/efe6d4/a24e36?font=raleway&text=Foto%206", mpLink:"" },
+  { id:1, name:"Camiseta Colo Colo local 2024", price:30000,
+    path:["Deporte","Camiseta","Camisetas fútbol chileno"],
+    img:"camiseta-colo-colo-local-2024.jpg", mpLink:"" },
+  { id:2, name:"Calza deportiva estilo Comic", price:10000,
+    path:["Deporte","Calzas"],
+    img:"calza-deportiva-comic.jpg", mpLink:"" },
+  { id:3, name:"Chapita Universidad de Chile · Los de Abajo", price:PRECIO_CHAPITA,
+    path:["Chapitas","Universidad de Chile"], xmas:true,
+    img:"chapita-u-los-de-abajo.jpg", mpLink:"" },
+  { id:4, name:"Chapita Universidad de Chile · Escudo galaxia", price:PRECIO_CHAPITA,
+    path:["Chapitas","Universidad de Chile"], xmas:true,
+    img:"chapita-u-galaxia.jpg", mpLink:"" },
+  { id:5, name:"Chapita Universidad de Chile · Escudo", price:PRECIO_CHAPITA,
+    path:["Chapitas","Universidad de Chile"], xmas:true,
+    img:"chapita-u-escudo.jpg", mpLink:"" },
+  { id:6, name:"Chapita Colo Colo · 1925 19 de abril", price:PRECIO_CHAPITA,
+    path:["Chapitas","Colo Colo"], xmas:true,
+    img:"chapita-colo-colo-1925.jpg", mpLink:"" },
+  { id:7, name:"Chapita Colo Colo · Garra Blanca", price:PRECIO_CHAPITA,
+    path:["Chapitas","Colo Colo"], xmas:true,
+    img:"chapita-garra-blanca.jpg", mpLink:"" },
+  { id:8, name:"Chapita Colo Colo · Escudo", price:PRECIO_CHAPITA,
+    path:["Chapitas","Colo Colo"], xmas:true,
+    img:"chapita-colo-colo-escudo.jpg", mpLink:"" },
+  { id:9, name:"Chapita BTS · Integrantes arcoíris", price:PRECIO_CHAPITA,
+    path:["Chapitas","BTS"], xmas:true,
+    img:"chapita-bts-grupo-arcoiris.jpg", mpLink:"" },
+  { id:10, name:"Chapita BTS · Rosas", price:PRECIO_CHAPITA,
+    path:["Chapitas","BTS"], xmas:true,
+    img:"chapita-bts-rosas.jpg", mpLink:"" },
+  { id:11, name:"Chapita BTS · Logo negro", price:PRECIO_CHAPITA,
+    path:["Chapitas","BTS"], xmas:true,
+    img:"chapita-bts-logo-negro.jpg", mpLink:"" },
+  { id:12, name:"Chapita BTS · Logo galaxia", price:PRECIO_CHAPITA,
+    path:["Chapitas","BTS"], xmas:true,
+    img:"chapita-bts-logo-galaxia.jpg", mpLink:"" },
 ];
 
 const WHATSAPP_NUMBER = "56976792969";
- const CHECKOUT_API_URL = "https://tienda-i14c.vercel.app/api/create-preference"; 
+const CHECKOUT_API_URL = "https://tienda-i14c.vercel.app/api/create-preference";
 const fmt = n => "$" + n.toLocaleString("es-CL");
 
 let cart = {};      // { productId: qty }
-let activeCat = "Todos";
+let activePath = [];   // ej: ["Deporte","Camiseta"]
 
 const grid = document.getElementById('grid');
 const tabsEl = document.getElementById('tabs');
 
+function matchesPath(p){
+  return activePath.every((seg, i) => p.path[i] === seg);
+}
+
 function renderTabs(){
-  const cats = ["Todos", ...new Set(PRODUCTS.map(p=>p.cat))];
-  tabsEl.innerHTML = cats.map(c =>
-    `<button class="tab ${c===activeCat?'active':''}" data-cat="${c}">${c}</button>`
-  ).join('');
+  // Una fila de filtros por nivel: la primera siempre, y las siguientes
+  // solo aparecen cuando eliges una opción en la fila anterior.
+  let html = "";
+  for(let level = 0; level <= activePath.length; level++){
+    const prefix = activePath.slice(0, level);
+    const options = [...new Set(
+      PRODUCTS.filter(p => prefix.every((seg,i)=>p.path[i]===seg))
+              .map(p => p.path[level]).filter(Boolean)
+    )];
+    if(options.length === 0) break;
+    const selected = activePath[level];
+    const allBtn = `<button class="tab ${selected===undefined?'active':''}" data-level="${level}" data-value="">${level===0?'Todos':'Todas'}</button>`;
+    const btns = options.map(o =>
+      `<button class="tab ${o===selected?'active':''}" data-level="${level}" data-value="${o}">${o}</button>`
+    ).join('');
+    html += `<div class="tab-row ${level>0?'sub':''}">${allBtn}${btns}</div>`;
+  }
+  tabsEl.innerHTML = html;
   tabsEl.querySelectorAll('.tab').forEach(btn=>{
     btn.addEventListener('click', ()=>{
-      activeCat = btn.dataset.cat;
+      const level = Number(btn.dataset.level);
+      activePath = activePath.slice(0, level);
+      if(btn.dataset.value) activePath.push(btn.dataset.value);
       renderTabs();
       renderGrid();
     });
   });
 }
 
-function renderGrid(){
-  const items = activeCat==="Todos" ? PRODUCTS : PRODUCTS.filter(p=>p.cat===activeCat);
-  grid.innerHTML = items.map(p => `
+function cardHTML(p){
+  return `
     <div class="card">
+      ${p.xmas ? '<span class="gift-tag solo-navidad">🎁 Regalo</span>' : ''}
       <img class="thumb" src="${p.img}" alt="${p.name}" loading="lazy">
       <div class="info">
-        <span class="cat">${p.cat}</span>
+        <span class="cat">${p.path.slice(0,2).join(" · ")}</span>
         <h3>${p.name}</h3>
         <span class="price mono">${fmt(p.price)}</span>
-        <button class="add-btn" data-id="${p.id}">Agregar al carrito</button>
         ${p.mpLink ? `<a class="mp-btn" href="${p.mpLink}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>` : ''}
+        <button class="add-btn ${p.mpLink ? '' : 'add-btn-primary'}" data-id="${p.id}">Agregar al carrito</button>
       </div>
-    </div>
-  `).join('');
-  grid.querySelectorAll('.add-btn').forEach(btn=>{
+    </div>`;
+}
+function bindAdd(root){
+  root.querySelectorAll('.add-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = Number(btn.dataset.id);
       addToCart(id);
@@ -496,6 +749,16 @@ function renderGrid(){
       setTimeout(()=>{ btn.textContent = "Agregar al carrito"; btn.classList.remove('added'); }, 1100);
     });
   });
+}
+function renderGrid(){
+  grid.innerHTML = PRODUCTS.filter(matchesPath).map(cardHTML).join('');
+  bindAdd(grid);
+}
+function renderXmas(){
+  const el = document.getElementById('xmasGrid');
+  if(!el) return;
+  el.innerHTML = PRODUCTS.filter(p=>p.xmas).map(cardHTML).join('');
+  bindAdd(el);
 }
 
 function addToCart(id){
@@ -569,6 +832,7 @@ function renderCart(){
     msg += `%0ATotal: ${fmt(subtotal)}`;
     window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
   };
+
   const mpBtn = document.getElementById('mpCheckout');
   mpBtn.disabled = ids.length===0 || !CHECKOUT_API_URL;
   mpBtn.textContent = CHECKOUT_API_URL ? "Pagar todo con Mercado Pago" : "Pagar con Mercado Pago (activar backend)";
@@ -611,7 +875,71 @@ overlay.addEventListener('click', closeDrawer);
 
 renderTabs();
 renderGrid();
+renderXmas();
 renderCart();
+
+/* ============================================================
+   TEMA NAVIDEÑO — guirnalda de luces y nieve.
+   Solo corre si TEMA_NAVIDAD es true (ver <head>).
+   ============================================================ */
+(function(){
+  if (typeof TEMA_NAVIDAD === 'undefined' || !TEMA_NAVIDAD) return;
+  const reduce = window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const COLORS = ['#c9302c','#e6b94a','#2f8f5b','#f4efe3'];
+
+  function buildGarland(){
+    const el = document.getElementById('garland');
+    if(!el) return;
+    const w = el.clientWidth || window.innerWidth;
+    const seg = w < 600 ? 120 : 180, sag = 14, n = Math.ceil(w/seg);
+    let wire = '', bulbs = '', k = 0;
+    for(let i=0;i<n;i++){
+      const x0 = i*seg, x1 = x0+seg, mx = x0+seg/2;
+      wire += `M${x0},1 Q${mx},${sag*2+1} ${x1},1 `;
+      for(const t of [0.2,0.4,0.6,0.8]){
+        const x = (1-t)*(1-t)*x0 + 2*(1-t)*t*mx + t*t*x1;
+        const y = 1 + 2*(1-t)*t*(sag*2);
+        const col = COLORS[k % COLORS.length];
+        const delay = ((k*37) % 26) / 10;
+        bulbs += `<g class="bulb" style="animation-delay:-${delay}s"><rect x="${x-2}" y="${y}" width="4" height="5" rx="1" fill="#2a3d33"/><circle class="glow" cx="${x}" cy="${y+12}" r="9" fill="${col}"/><ellipse cx="${x}" cy="${y+11}" rx="3.6" ry="5.4" fill="${col}"/></g>`;
+        k++;
+      }
+    }
+    el.innerHTML = `<svg width="${w}" height="44" viewBox="0 0 ${w} 44" aria-hidden="true"><path class="wire" d="${wire}"/>${bulbs}</svg>`;
+  }
+
+  function buildSnow(){
+    document.querySelectorAll('.snow').forEach(el=>{
+      const w = el.clientWidth, h = el.clientHeight;
+      if(!w || !h) return;
+      const n = Math.max(14, Math.min(42, Math.round(w*h/9000)));
+      el.style.setProperty('--fall', (h+24) + 'px');
+      let html = '';
+      for(let i=0;i<n;i++){
+        const s = (2 + Math.random()*3.5).toFixed(1);
+        const left = (Math.random()*100).toFixed(1);
+        const op = (0.45 + Math.random()*0.45).toFixed(2);
+        if(reduce){
+          html += `<i style="left:${left}%;top:${(Math.random()*100).toFixed(1)}%;width:${s}px;height:${s}px;opacity:${op};animation:none"></i>`;
+        } else {
+          const dur = 7 + Math.random()*8;
+          const delay = -Math.random()*dur;
+          const drift = Math.round(Math.random()*40 - 10);
+          html += `<i style="left:${left}%;width:${s}px;height:${s}px;opacity:${op};animation-duration:${dur.toFixed(1)}s;animation-delay:${delay.toFixed(1)}s;--drift:${drift}px"></i>`;
+        }
+      }
+      el.innerHTML = html;
+    });
+  }
+
+  function build(){ buildGarland(); buildSnow(); }
+  build();
+  let lastW = window.innerWidth, timer;
+  window.addEventListener('resize', ()=>{
+    clearTimeout(timer);
+    timer = setTimeout(()=>{ if(window.innerWidth !== lastW){ lastW = window.innerWidth; build(); } }, 200);
+  });
+})();
 </script>
 </body>
 </html>
