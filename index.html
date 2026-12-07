@@ -850,14 +850,15 @@ function renderCart(){
         headers:{ "Content-Type":"application/json" },
         body: JSON.stringify({ items })
       });
-      const data = await res.json();
+      let data = {};
+      try{ data = await res.json(); }catch(e){}
       if(data.init_point){
         window.location.href = data.init_point;
       } else {
-        throw new Error("Sin init_point en la respuesta");
+        throw new Error((data.error || "Sin respuesta del servidor") + " [" + res.status + "]");
       }
     } catch(err){
-      alert("No se pudo iniciar el pago. Intenta de nuevo o usa el pedido por WhatsApp.");
+      alert("No se pudo iniciar el pago. Intenta de nuevo o usa el pedido por WhatsApp.\n\nDetalle: " + err.message);
       mpBtn.disabled = false;
       mpBtn.textContent = "Pagar todo con Mercado Pago";
     }
