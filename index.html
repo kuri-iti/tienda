@@ -473,6 +473,71 @@
     .garland .bulb{animation:none;}
   }
 
+
+  /* ---------- Stock, formulario de entrega y avisos ---------- */
+  .stock-note{font-size:.78rem;font-weight:700;color:var(--cranberry,#a4262c);}
+  .add-btn:disabled{opacity:.55;cursor:not-allowed;}
+  .card.agotado .thumb{filter:grayscale(.85);opacity:.6;}
+  .sin-stock{font-size:.88rem;font-weight:800;color:#a4262c;text-transform:uppercase;letter-spacing:.04em;}
+  .restock-link{
+    display:block;text-align:center;margin-top:auto;padding:10px;border-radius:8px;
+    border:1.5px solid #1f7a4d;color:#1f7a4d;font-weight:700;font-size:.85rem;text-decoration:none;
+  }
+  .restock-link:hover{background:#1f7a4d;color:#fff;}
+  .toast{
+    position:fixed;left:50%;bottom:22px;transform:translateX(-50%);z-index:120;
+    max-width:min(92vw,460px);background:var(--ink);color:var(--bone-soft);
+    padding:14px 18px;border-radius:12px;font-size:.9rem;line-height:1.4;
+    box-shadow:var(--shadow);display:none;
+  }
+  .toast.show{display:block;}
+  .toast a{color:#9be3b6;font-weight:700;text-decoration:underline;}
+  .load-error,.empty-note{grid-column:1/-1;text-align:center;color:#6b604d;padding:30px 10px;}
+  .custom-cta{
+    margin-top:30px;padding:22px 24px;border:1.5px dashed rgba(34,31,25,.3);border-radius:16px;
+    display:flex;align-items:center;justify-content:space-between;gap:18px;flex-wrap:wrap;
+    background:var(--bone);
+  }
+  .custom-cta strong{display:block;font-size:1.02rem;margin-bottom:4px;}
+  .custom-cta span{font-size:.9rem;color:#5c5343;}
+  .custom-cta a{display:inline-block;background:#1fa855;color:#fff;padding:12px 20px;border-radius:999px;font-weight:700;font-size:.92rem;}
+  .custom-link{display:block;text-align:center;margin-top:12px;font-size:.82rem;color:#1f7a4d;font-weight:600;text-decoration:underline;}
+  .cl-max{font-size:.72rem;color:#8a6d1f;font-weight:600;}
+  .qty-ctrl button:disabled{opacity:.35;cursor:not-allowed;}
+  .pay-banner{
+    position:fixed;top:0;left:0;right:0;z-index:130;padding:16px 20px;text-align:center;
+    font-weight:600;font-size:.95rem;line-height:1.4;color:#fff;
+  }
+  .pay-banner.ok{background:#1f5a45;} .pay-banner.warn{background:#9c6f22;} .pay-banner.err{background:#a4262c;}
+  .pay-banner button{margin-left:12px;background:rgba(255,255,255,.2);color:#fff;border:0;border-radius:6px;padding:4px 10px;font-weight:700;}
+
+  .modal{position:fixed;inset:0;z-index:100;background:rgba(34,31,25,.55);display:none;align-items:flex-start;justify-content:center;overflow-y:auto;padding:24px 12px;}
+  .modal.open{display:flex;}
+  .modal-box{background:var(--bone-soft);border-radius:18px;width:100%;max-width:540px;box-shadow:var(--shadow);margin:auto;}
+  .modal-head{display:flex;justify-content:space-between;align-items:center;padding:20px 24px;border-bottom:1px solid var(--line);}
+  .modal-head h3{font-size:1.25rem;}
+  #coForm{padding:20px 24px 24px;display:flex;flex-direction:column;gap:14px;}
+  .co-intro{font-size:.85rem;color:#5c5343;margin-top:-4px;}
+  .field{display:flex;flex-direction:column;gap:5px;}
+  .field label{font-size:.8rem;font-weight:700;color:#4b4333;}
+  .field input,.field select{
+    font:inherit;font-size:16px;padding:12px;border:1.5px solid var(--line);border-radius:9px;
+    background:#fff;color:var(--ink);width:100%;
+  }
+  .field select:disabled{background:#eee7d8;color:#9a917c;}
+  .field.bad input,.field.bad select{border-color:#a4262c;}
+  .field .err{font-size:.76rem;color:#a4262c;min-height:0;display:none;}
+  .field.bad .err{display:block;}
+  .row2{display:grid;grid-template-columns:1fr 1fr;gap:12px;}
+  .co-summary{background:var(--bone);border-radius:12px;padding:14px 16px;font-size:.92rem;}
+  .co-summary .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;}
+  .co-summary .tot{border-top:1px solid var(--line);margin-top:6px;padding-top:8px;font-weight:700;font-size:1.05rem;}
+  .co-summary .note{font-size:.78rem;color:#6b604d;margin-top:6px;line-height:1.35;}
+  .co-hint{font-size:.78rem;color:#8a8270;text-align:center;}
+  .co-error{display:none;background:#fde8e6;color:#a4262c;border-radius:9px;padding:10px 12px;font-size:.86rem;}
+  #coWa{display:none;text-decoration:none;}
+  @media (max-width:520px){ .row2{grid-template-columns:1fr;} .modal{padding:0;} .modal-box{border-radius:0;min-height:100%;} }
+
   :focus-visible{outline:2px solid var(--gold-deep);outline-offset:2px;}
   @media (prefers-reduced-motion: reduce){
     *{transition:none !important;}
@@ -547,6 +612,13 @@
     </div>
     <div class="tabs" id="tabs"></div>
     <div class="grid" id="grid"></div>
+    <div class="custom-cta">
+      <div>
+        <strong>¿Quieres un producto personalizado o más unidades de las que hay en stock?</strong>
+        <span>Escríbenos por WhatsApp, lo coordinamos contigo y el pago se hace una vez acordado.</span>
+      </div>
+      <a href="https://wa.me/56976792969?text=Hola%20Kuri%20Iti%2C%20quiero%20consultar%20por%20un%20producto%20personalizado%20o%20m%C3%A1s%20unidades" target="_blank" rel="noopener">Escribir por WhatsApp</a>
+    </div>
   </div>
 </section>
 
@@ -613,73 +685,58 @@
       <span class="label">Subtotal</span>
       <span class="amount mono" id="subtotal">$0</span>
     </div>
-    <button class="mp-checkout" id="mpCheckout" disabled>Pagar todo con Mercado Pago</button>
-    <div class="checkout-note">Pago seguro fuera de este sitio · tarjetas, transferencia y más</div>
+    <button class="mp-checkout" id="mpCheckout" disabled>Continuar con la compra</button>
+    <div class="checkout-note">Te pediremos tus datos de entrega · Pago seguro con Mercado Pago</div>
     <button class="wa-checkout" id="waCheckout" disabled>o coordinar por WhatsApp</button>
+    <a class="custom-link" id="customLink" target="_blank" rel="noopener" href="#">¿Producto personalizado o más unidades? Escríbenos</a>
   </div>
 </aside>
+
+<!-- Datos de entrega -->
+<div class="modal" id="coModal" role="dialog" aria-modal="true" aria-labelledby="coTitle">
+  <div class="modal-box">
+    <div class="modal-head">
+      <h3 id="coTitle">Datos de entrega</h3>
+      <button class="close-btn" id="coClose" type="button" aria-label="Cerrar">✕</button>
+    </div>
+    <form id="coForm" novalidate autocomplete="on">
+      <p class="co-intro">Completa tus datos para coordinar la entrega. El pago se habilita cuando todo esté correcto.</p>
+      <div class="field" data-f="nombre"><label for="coNombre">Nombre y apellido</label>
+        <input id="coNombre" name="name" autocomplete="name" placeholder="Ej: María Pérez"><span class="err"></span></div>
+      <div class="row2">
+        <div class="field" data-f="telefono"><label for="coTelefono">Teléfono</label>
+          <input id="coTelefono" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+56 9 1234 5678"><span class="err"></span></div>
+        <div class="field" data-f="correo"><label for="coCorreo">Correo</label>
+          <input id="coCorreo" name="email" type="email" autocomplete="email" placeholder="tucorreo@gmail.com"><span class="err"></span></div>
+      </div>
+      <div class="row2">
+        <div class="field" data-f="region"><label for="coRegion">Región</label>
+          <select id="coRegion"><option value="">Elige tu región</option></select><span class="err"></span></div>
+        <div class="field" data-f="comuna"><label for="coComuna">Comuna</label>
+          <select id="coComuna" disabled><option value="">Elige primero la región</option></select><span class="err"></span></div>
+      </div>
+      <div class="field" data-f="direccion"><label for="coDireccion">Dirección</label>
+        <input id="coDireccion" name="address" autocomplete="street-address" placeholder="Calle, número, depto/casa"><span class="err"></span></div>
+      <div class="co-summary" id="coSummary"></div>
+      <div class="co-error" id="coError" role="alert"></div>
+      <button type="submit" class="mp-checkout" id="coPay" disabled>Ir a pagar con Mercado Pago</button>
+      <div class="co-hint" id="coHint">Completa todos los datos para continuar.</div>
+      <a class="wa-checkout" id="coWa" target="_blank" rel="noopener" href="#">Coordinar el envío por WhatsApp</a>
+    </form>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
 
 <script>
 document.getElementById('year').textContent = new Date().getFullYear();
 
 /* ============================================================
-   CATALOGO DE PRODUCTOS — edita esta lista.
-   - name: nombre del producto
-   - price: precio en pesos (número, sin puntos)
-   - path: categoría y subcategorías, de la más general a la más
-     específica, por ejemplo ["Deporte","Camiseta","Camisetas fútbol chileno"].
-     Los filtros de la tienda se generan solos a partir de esto.
-     Puedes usar 1, 2 o 3 niveles.
-   - img: nombre del archivo de la foto, subido junto a index.html (ej: "mi-foto.jpg")
-     o un link completo a una imagen en internet.
-   - xmas: true  -> el producto aparece también en la sección "Regalos de Navidad".
-   - mpLink: (opcional) el link de pago de Mercado Pago para ESE
-     producto. Lo generas en mercadopago.cl > Link de pago.
-     Si lo dejas vacío (""), no aparece el botón de pago directo
-     y el producto solo se puede agregar al carrito para
-     consultar por WhatsApp.
+   Los productos, precios y STOCK ya no se editan aquí.
+   Se editan en el archivo  api/_catalogo.js  y la tienda los
+   carga sola desde /api/productos (los agotados no se muestran).
    ============================================================ */
-/* Precio de todas las chapitas (CAMBIALO por el precio real, en pesos). */
-const PRECIO_CHAPITA = 2000;
-
-const PRODUCTS = [
-  { id:1, name:"Camiseta Colo Colo local 2024", price:30000,
-    path:["Deporte","Camiseta","Camisetas fútbol chileno"],
-    img:"camiseta-colo-colo-local-2024.jpg", mpLink:"" },
-  { id:2, name:"Calza deportiva estilo Comic", price:10000,
-    path:["Deporte","Calzas"],
-    img:"calza-deportiva-comic.jpg", mpLink:"" },
-  { id:3, name:"Chapita Universidad de Chile · Los de Abajo", price:PRECIO_CHAPITA,
-    path:["Chapitas","Universidad de Chile"], xmas:true,
-    img:"chapita-u-los-de-abajo.jpg", mpLink:"" },
-  { id:4, name:"Chapita Universidad de Chile · Escudo galaxia", price:PRECIO_CHAPITA,
-    path:["Chapitas","Universidad de Chile"], xmas:true,
-    img:"chapita-u-galaxia.jpg", mpLink:"" },
-  { id:5, name:"Chapita Universidad de Chile · Escudo", price:PRECIO_CHAPITA,
-    path:["Chapitas","Universidad de Chile"], xmas:true,
-    img:"chapita-u-escudo.jpg", mpLink:"" },
-  { id:6, name:"Chapita Colo Colo · 1925 19 de abril", price:PRECIO_CHAPITA,
-    path:["Chapitas","Colo Colo"], xmas:true,
-    img:"chapita-colo-colo-1925.jpg", mpLink:"" },
-  { id:7, name:"Chapita Colo Colo · Garra Blanca", price:PRECIO_CHAPITA,
-    path:["Chapitas","Colo Colo"], xmas:true,
-    img:"chapita-garra-blanca.jpg", mpLink:"" },
-  { id:8, name:"Chapita Colo Colo · Escudo", price:PRECIO_CHAPITA,
-    path:["Chapitas","Colo Colo"], xmas:true,
-    img:"chapita-colo-colo-escudo.jpg", mpLink:"" },
-  { id:9, name:"Chapita BTS · Integrantes arcoíris", price:PRECIO_CHAPITA,
-    path:["Chapitas","BTS"], xmas:true,
-    img:"chapita-bts-grupo-arcoiris.jpg", mpLink:"" },
-  { id:10, name:"Chapita BTS · Rosas", price:PRECIO_CHAPITA,
-    path:["Chapitas","BTS"], xmas:true,
-    img:"chapita-bts-rosas.jpg", mpLink:"" },
-  { id:11, name:"Chapita BTS · Logo negro", price:PRECIO_CHAPITA,
-    path:["Chapitas","BTS"], xmas:true,
-    img:"chapita-bts-logo-negro.jpg", mpLink:"" },
-  { id:12, name:"Chapita BTS · Logo galaxia", price:PRECIO_CHAPITA,
-    path:["Chapitas","BTS"], xmas:true,
-    img:"chapita-bts-logo-galaxia.jpg", mpLink:"" },
-];
+let PRODUCTS = [];
+let ENVIO = { costo: null, zonasGratis: [] };
 
 const WHATSAPP_NUMBER = "56976792969";
 const CHECKOUT_API_URL = "/api/create-preference";
@@ -725,7 +782,60 @@ function renderTabs(){
   });
 }
 
+
+const CHILE = {
+  "Arica y Parinacota": ["Arica","Camarones","Putre","General Lagos"],
+  "Tarapacá": ["Iquique","Alto Hospicio","Pozo Almonte","Camiña","Colchane","Huara","Pica"],
+  "Antofagasta": ["Antofagasta","Mejillones","Sierra Gorda","Taltal","Calama","Ollagüe","San Pedro de Atacama","Tocopilla","María Elena"],
+  "Atacama": ["Copiapó","Caldera","Tierra Amarilla","Chañaral","Diego de Almagro","Vallenar","Alto del Carmen","Freirina","Huasco"],
+  "Coquimbo": ["La Serena","Coquimbo","Andacollo","La Higuera","Paiguano","Vicuña","Illapel","Canela","Los Vilos","Salamanca","Ovalle","Combarbalá","Monte Patria","Punitaqui","Río Hurtado"],
+  "Valparaíso": ["Valparaíso","Casablanca","Concón","Juan Fernández","Puchuncaví","Quintero","Viña del Mar","Isla de Pascua","Los Andes","Calle Larga","Rinconada","San Esteban","La Ligua","Cabildo","Papudo","Petorca","Zapallar","Quillota","La Calera","Hijuelas","La Cruz","Nogales","San Antonio","Algarrobo","Cartagena","El Quisco","El Tabo","Santo Domingo","San Felipe","Catemu","Llaillay","Panquehue","Putaendo","Santa María","Quilpué","Limache","Olmué","Villa Alemana"],
+  "Metropolitana de Santiago": ["Cerrillos","Cerro Navia","Conchalí","El Bosque","Estación Central","Huechuraba","Independencia","La Cisterna","La Florida","La Granja","La Pintana","La Reina","Las Condes","Lo Barnechea","Lo Espejo","Lo Prado","Macul","Maipú","Ñuñoa","Pedro Aguirre Cerda","Peñalolén","Providencia","Pudahuel","Quilicura","Quinta Normal","Recoleta","Renca","San Joaquín","San Miguel","San Ramón","Santiago","Vitacura","Puente Alto","Pirque","San José de Maipo","Colina","Lampa","Tiltil","San Bernardo","Buin","Calera de Tango","Paine","Melipilla","Alhué","Curacaví","María Pinto","San Pedro","Talagante","El Monte","Isla de Maipo","Padre Hurtado","Peñaflor"],
+  "Libertador General Bernardo O'Higgins": ["Rancagua","Codegua","Coinco","Coltauco","Doñihue","Graneros","Las Cabras","Machalí","Malloa","Mostazal","Olivar","Peumo","Pichidegua","Quinta de Tilcoco","Rengo","Requínoa","San Vicente","Pichilemu","La Estrella","Litueche","Marchigüe","Navidad","Paredones","San Fernando","Chépica","Chimbarongo","Lolol","Nancagua","Palmilla","Peralillo","Placilla","Pumanque","Santa Cruz"],
+  "Maule": ["Talca","Constitución","Curepto","Empedrado","Maule","Pelarco","Pencahue","Río Claro","San Clemente","San Rafael","Cauquenes","Chanco","Pelluhue","Curicó","Hualañé","Licantén","Molina","Rauco","Romeral","Sagrada Familia","Teno","Vichuquén","Linares","Colbún","Longaví","Parral","Retiro","San Javier","Villa Alegre","Yerbas Buenas"],
+  "Ñuble": ["Chillán","Bulnes","Chillán Viejo","El Carmen","Pemuco","Pinto","Quillón","San Ignacio","Yungay","Cobquecura","Coelemu","Ninhue","Portezuelo","Quirihue","Ránquil","Treguaco","San Carlos","Coihueco","Ñiquén","San Fabián","San Nicolás"],
+  "Biobío": ["Concepción","Coronel","Chiguayante","Florida","Hualqui","Lota","Penco","San Pedro de la Paz","Santa Juana","Talcahuano","Tomé","Hualpén","Lebu","Arauco","Cañete","Contulmo","Curanilahue","Los Álamos","Tirúa","Los Ángeles","Antuco","Cabrero","Laja","Mulchén","Nacimiento","Negrete","Quilaco","Quilleco","San Rosendo","Santa Bárbara","Tucapel","Yumbel","Alto Biobío"],
+  "La Araucanía": ["Temuco","Carahue","Cunco","Curarrehue","Freire","Galvarino","Gorbea","Lautaro","Loncoche","Melipeuco","Nueva Imperial","Padre Las Casas","Perquenco","Pitrufquén","Pucón","Saavedra","Teodoro Schmidt","Toltén","Vilcún","Villarrica","Cholchol","Angol","Collipulli","Curacautín","Ercilla","Lonquimay","Los Sauces","Lumaco","Purén","Renaico","Traiguén","Victoria"],
+  "Los Ríos": ["Valdivia","Corral","Lanco","Los Lagos","Máfil","Mariquina","Paillaco","Panguipulli","La Unión","Futrono","Lago Ranco","Río Bueno"],
+  "Los Lagos": ["Puerto Montt","Calbuco","Cochamó","Fresia","Frutillar","Los Muermos","Llanquihue","Maullín","Puerto Varas","Castro","Ancud","Chonchi","Curaco de Vélez","Dalcahue","Puqueldón","Queilén","Quellón","Quemchi","Quinchao","Osorno","Puerto Octay","Purranque","Puyehue","Río Negro","San Juan de la Costa","San Pablo","Chaitén","Futaleufú","Hualaihué","Palena"],
+  "Aysén": ["Coyhaique","Lago Verde","Aysén","Cisnes","Guaitecas","Cochrane","O'Higgins","Tortel","Chile Chico","Río Ibáñez"],
+  "Magallanes y de la Antártica Chilena": ["Punta Arenas","Laguna Blanca","Río Verde","San Gregorio","Cabo de Hornos","Antártica","Porvenir","Primavera","Timaukel","Natales","Torres del Paine"]
+};
+
+const prod = id => PRODUCTS.find(p => p.id === Number(id));
+const waLink = txt => `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(txt)}`;
+const norm = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').trim().toLowerCase();
+
+let toastTimer;
+function showToast(html){
+  const t = document.getElementById('toast');
+  t.innerHTML = html;
+  t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(()=>t.classList.remove('show'), 7000);
+}
+function toastSinStock(p){
+  showToast(`No hay más unidades en stock de <strong>${p.name}</strong>. <a target="_blank" rel="noopener" href="${waLink('Hola Kuri Iti, quiero más unidades de: ' + p.name)}">¿Necesitas más? Escríbenos por WhatsApp</a>`);
+}
+
 function cardHTML(p){
+  if(p.disponible <= 0){
+    return `
+    <div class="card agotado">
+      ${p.xmas ? '<span class="gift-tag solo-navidad">🎁 Regalo</span>' : ''}
+      <img class="thumb" src="${p.img}" alt="${p.name}" loading="lazy">
+      <div class="info">
+        <span class="cat">${p.path.slice(0,2).join(" · ")}</span>
+        <h3>${p.name}</h3>
+        <span class="sin-stock">Sin stock</span>
+        <a class="restock-link" data-id="${p.id}" target="_blank" rel="noopener"
+           href="${waLink('Hola Kuri Iti, quiero consultar por nuevo stock de: ' + p.name)}">Consultar por nuevo stock</a>
+      </div>
+    </div>`;
+  }
+  const tope = (cart[p.id]||0) >= p.disponible;
+  const poco = p.disponible <= 3
+    ? `<span class="stock-note">${p.disponible === 1 ? '¡Última unidad!' : '¡Últimas ' + p.disponible + ' unidades!'}</span>` : '';
   return `
     <div class="card">
       ${p.xmas ? '<span class="gift-tag solo-navidad">🎁 Regalo</span>' : ''}
@@ -733,62 +843,92 @@ function cardHTML(p){
       <div class="info">
         <span class="cat">${p.path.slice(0,2).join(" · ")}</span>
         <h3>${p.name}</h3>
+        ${poco}
         <span class="price mono">${fmt(p.price)}</span>
-        ${p.mpLink ? `<a class="mp-btn" href="${p.mpLink}" target="_blank" rel="noopener">Pagar con Mercado Pago</a>` : ''}
-        <button class="add-btn ${p.mpLink ? '' : 'add-btn-primary'}" data-id="${p.id}">Agregar al carrito</button>
+        <button class="add-btn add-btn-primary" data-id="${p.id}" ${tope ? 'disabled' : ''}>${tope ? 'Máximo en tu carrito' : 'Agregar al carrito'}</button>
       </div>
     </div>`;
 }
 function bindAdd(root){
+  root.querySelectorAll('.restock-link').forEach(a=>{
+    a.addEventListener('click', ()=>{
+      try{
+        fetch('/api/consulta', { method:'POST', keepalive:true,
+          headers:{'Content-Type':'application/json'}, body: JSON.stringify({ id: Number(a.dataset.id) }) });
+      }catch(e){}
+    });
+  });
   root.querySelectorAll('.add-btn').forEach(btn=>{
     btn.addEventListener('click', ()=>{
       const id = Number(btn.dataset.id);
-      addToCart(id);
+      if(!addToCart(id)) return;
+      const p = prod(id);
       btn.textContent = "Agregado ✓";
       btn.classList.add('added');
-      setTimeout(()=>{ btn.textContent = "Agregar al carrito"; btn.classList.remove('added'); }, 1100);
+      setTimeout(()=>{
+        btn.classList.remove('added');
+        if((cart[id]||0) >= p.disponible){ btn.textContent = "Máximo en tu carrito"; btn.disabled = true; }
+        else btn.textContent = "Agregar al carrito";
+      }, 1100);
     });
   });
 }
 function renderGrid(){
-  grid.innerHTML = PRODUCTS.filter(matchesPath).map(cardHTML).join('');
+  const items = PRODUCTS.filter(matchesPath).slice().sort((a,b)=>(a.disponible<=0)-(b.disponible<=0));
+  grid.innerHTML = items.length
+    ? items.map(cardHTML).join('')
+    : `<p class="empty-note">Por ahora no hay productos disponibles en esta categoría. Escríbenos por WhatsApp y te ayudamos.</p>`;
   bindAdd(grid);
 }
 function renderXmas(){
   const el = document.getElementById('xmasGrid');
   if(!el) return;
-  el.innerHTML = PRODUCTS.filter(p=>p.xmas).map(cardHTML).join('');
+  const items = PRODUCTS.filter(p=>p.xmas).slice().sort((a,b)=>(a.disponible<=0)-(b.disponible<=0));
+  el.innerHTML = items.map(cardHTML).join('');
+  el.closest('section').style.display = items.length ? '' : 'none';
   bindAdd(el);
 }
+function refreshGrids(){ renderGrid(); renderXmas(); }
 
 function addToCart(id){
+  const p = prod(id);
+  if(!p) return false;
+  if((cart[id]||0) >= p.disponible){ toastSinStock(p); return false; }
   cart[id] = (cart[id]||0) + 1;
   renderCart();
+  return true;
 }
 function changeQty(id, delta){
-  if(!cart[id]) return;
+  const p = prod(id);
+  if(!cart[id] || !p) return;
+  if(delta > 0 && cart[id] >= p.disponible){ toastSinStock(p); return; }
   cart[id] += delta;
   if(cart[id] <= 0) delete cart[id];
   renderCart();
+  refreshGrids();
 }
 function removeFromCart(id){
   delete cart[id];
   renderCart();
+  refreshGrids();
+}
+function cartSubtotal(){
+  return Object.keys(cart).reduce((sum,id)=> sum + prod(id).price * cart[id], 0);
 }
 
 function renderCart(){
   const ids = Object.keys(cart);
   const countEl = document.getElementById('cartCount');
-  const totalItems = ids.reduce((sum,id)=>sum+cart[id],0);
-  countEl.textContent = totalItems;
+  countEl.textContent = ids.reduce((sum,id)=>sum+cart[id],0);
 
   const body = document.getElementById('cartBody');
   if(ids.length===0){
     body.innerHTML = `<div class="empty-cart">Tu carrito está vacío.<br>Agrega productos desde el catálogo.</div>`;
   } else {
     body.innerHTML = ids.map(id=>{
-      const p = PRODUCTS.find(pr=>pr.id===Number(id));
+      const p = prod(id);
       const qty = cart[id];
+      const max = qty >= p.disponible;
       return `
         <div class="cart-line">
           <img src="${p.img}" alt="${p.name}">
@@ -798,14 +938,13 @@ function renderCart(){
             <div class="qty-ctrl">
               <button data-act="minus" data-id="${p.id}" aria-label="Restar">−</button>
               <span class="qty-num">${qty}</span>
-              <button data-act="plus" data-id="${p.id}" aria-label="Sumar">+</button>
+              <button data-act="plus" data-id="${p.id}" aria-label="Sumar" ${max ? 'disabled' : ''}>+</button>
             </div>
+            ${max ? '<span class="cl-max">Máximo disponible</span>' : ''}
             <button class="remove-line" data-act="remove" data-id="${p.id}">Quitar</button>
           </div>
-        </div>
-      `;
+        </div>`;
     }).join('');
-
     body.querySelectorAll('[data-act]').forEach(btn=>{
       const id = Number(btn.dataset.id);
       const act = btn.dataset.act;
@@ -817,52 +956,212 @@ function renderCart(){
     });
   }
 
-  const subtotal = ids.reduce((sum,id)=> sum + PRODUCTS.find(p=>p.id===Number(id)).price * cart[id], 0);
+  const subtotal = ids.length ? cartSubtotal() : 0;
   document.getElementById('subtotal').textContent = fmt(subtotal);
+
+  document.getElementById('customLink').href = waLink('Hola Kuri Iti, quiero consultar por un producto personalizado o más unidades de las que hay en stock.');
 
   const waBtn = document.getElementById('waCheckout');
   waBtn.disabled = ids.length===0;
   waBtn.onclick = ()=>{
     if(ids.length===0) return;
-    let msg = "Hola Kuri Iti, quiero hacer este pedido:%0A%0A";
-    ids.forEach(id=>{
-      const p = PRODUCTS.find(pr=>pr.id===Number(id));
-      msg += `• ${p.name} x${cart[id]} — ${fmt(p.price*cart[id])}%0A`;
-    });
-    msg += `%0ATotal: ${fmt(subtotal)}`;
-    window.open(`https://wa.me/${WHATSAPP_NUMBER}?text=${msg}`, "_blank");
+    let msg = "Hola Kuri Iti, quiero hacer este pedido:\n\n";
+    ids.forEach(id=>{ const p = prod(id); msg += `• ${p.name} x${cart[id]} — ${fmt(p.price*cart[id])}\n`; });
+    msg += `\nSubtotal: ${fmt(subtotal)}`;
+    window.open(waLink(msg), "_blank");
   };
 
   const mpBtn = document.getElementById('mpCheckout');
-  mpBtn.disabled = ids.length===0 || !CHECKOUT_API_URL;
-  mpBtn.textContent = CHECKOUT_API_URL ? "Pagar todo con Mercado Pago" : "Pagar con Mercado Pago (activar backend)";
-  mpBtn.onclick = async ()=>{
-    if(ids.length===0 || !CHECKOUT_API_URL) return;
-    mpBtn.disabled = true;
-    mpBtn.textContent = "Conectando con Mercado Pago...";
+  mpBtn.disabled = ids.length===0;
+  mpBtn.textContent = "Continuar con la compra";
+  mpBtn.onclick = ()=>{ if(ids.length) openCheckout(); };
+}
+
+/* ---------- Datos de entrega, envío y pago ---------- */
+const $co = id => document.getElementById(id);
+const touched = {};
+
+function calcEnvio(comuna, subtotal){
+  if(!comuna) return { estado:'sin-comuna' };
+  const zona = (ENVIO.zonasGratis||[]).find(z => z.comunas.some(c => norm(c) === norm(comuna)));
+  if(zona && subtotal >= zona.minimo) return { estado:'ok', costo:0, gratis:true };
+  const falta = zona ? zona.minimo - subtotal : 0;
+  if(ENVIO.costo === null || ENVIO.costo === undefined) return { estado:'confirmar', falta, minimo: zona ? zona.minimo : null };
+  return { estado:'ok', costo:ENVIO.costo, gratis:false, falta, minimo: zona ? zona.minimo : null };
+}
+
+function leerDatos(){
+  return {
+    nombre: $co('coNombre').value.replace(/\s+/g,' ').trim(),
+    telefono: $co('coTelefono').value.trim(),
+    correo: $co('coCorreo').value.trim().toLowerCase(),
+    region: $co('coRegion').value,
+    comuna: $co('coComuna').value,
+    direccion: $co('coDireccion').value.replace(/\s+/g,' ').trim(),
+  };
+}
+function validarDatos(d){
+  const e = {};
+  if(d.nombre.length < 3 || !/\s/.test(d.nombre)) e.nombre = "Escribe tu nombre y apellido.";
+  let tel = d.telefono.replace(/[\s\-()]/g,'');
+  if(tel.startsWith('+56')) tel = tel.slice(3);
+  else if(tel.startsWith('56') && tel.length === 11) tel = tel.slice(2);
+  if(!/^9\d{8}$/.test(tel)) e.telefono = "Teléfono chileno de 9 dígitos que parta con 9.";
+  if(!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(d.correo)) e.correo = "Correo no válido.";
+  if(!d.region) e.region = "Elige tu región.";
+  if(!d.comuna) e.comuna = "Elige tu comuna.";
+  if(d.direccion.length < 5 || !/\d/.test(d.direccion)) e.direccion = "Escribe calle y número (ej: Los Aromos 123).";
+  return e;
+}
+function pintarErrores(errores, forzar){
+  document.querySelectorAll('#coForm .field').forEach(f=>{
+    const k = f.dataset.f;
+    const mostrar = errores[k] && (forzar || touched[k]);
+    f.classList.toggle('bad', Boolean(mostrar));
+    f.querySelector('.err').textContent = mostrar ? errores[k] : '';
+  });
+}
+function mensajeWhatsAppPedido(d, subtotal){
+  let m = "Hola Kuri Iti, quiero hacer este pedido y necesito confirmar el costo de envío:\n\n";
+  Object.keys(cart).forEach(id=>{ const p = prod(id); m += `• ${p.name} x${cart[id]} — ${fmt(p.price*cart[id])}\n`; });
+  m += `\nSubtotal: ${fmt(subtotal)}\n\nNombre: ${d.nombre}\nTeléfono: ${d.telefono}\nCorreo: ${d.correo}\nRegión: ${d.region}\nComuna: ${d.comuna}\nDirección: ${d.direccion}`;
+  return m;
+}
+function actualizarCheckout(forzar){
+  const d = leerDatos();
+  const errores = validarDatos(d);
+  pintarErrores(errores, forzar);
+  const subtotal = cartSubtotal();
+  const env = calcEnvio(d.comuna, subtotal);
+  let filaEnvio, nota = '', total = '';
+  if(env.estado === 'sin-comuna'){ filaEnvio = 'Elige tu comuna'; }
+  else if(env.estado === 'confirmar'){ filaEnvio = 'A confirmar por WhatsApp'; }
+  else if(env.gratis){ filaEnvio = 'Gratis'; }
+  else { filaEnvio = fmt(env.costo); }
+  if(env.estado !== 'sin-comuna' && !env.gratis && env.minimo){
+    nota = `Despacho gratis en ${d.comuna} desde ${fmt(env.minimo)} de compra${env.falta>0 ? ` (te faltan ${fmt(env.falta)})` : ''}.`;
+  }
+  if(env.estado === 'ok') total = `<div class="r tot"><span>Total a pagar</span><span class="mono">${fmt(subtotal + env.costo)}</span></div>`;
+  $co('coSummary').innerHTML =
+    `<div class="r"><span>Productos</span><span class="mono">${fmt(subtotal)}</span></div>` +
+    `<div class="r"><span>Envío a domicilio</span><span class="mono">${filaEnvio}</span></div>` + total +
+    (env.estado === 'confirmar' ? `<div class="note">El costo de envío para tu comuna lo confirmamos contigo por WhatsApp antes de pagar.</div>` : '') +
+    (nota ? `<div class="note">${nota}</div>` : '');
+
+  const datosOk = Object.keys(errores).length === 0;
+  const puedePagar = datosOk && env.estado === 'ok';
+  $co('coPay').disabled = !puedePagar;
+  $co('coHint').textContent = !datosOk ? 'Completa todos los datos correctamente para continuar.'
+    : env.estado === 'confirmar' ? 'Te escribimos por WhatsApp para confirmar el envío y el pago.' : 'Serás redirigido a Mercado Pago para pagar.';
+  const wa = $co('coWa');
+  if(datosOk && env.estado === 'confirmar'){ wa.style.display = 'flex'; wa.href = waLink(mensajeWhatsAppPedido(d, subtotal)); }
+  else wa.style.display = 'none';
+  return { d, errores, env, subtotal };
+}
+
+function initRegiones(){
+  const sel = $co('coRegion');
+  if(sel.options.length > 1) return;
+  Object.keys(CHILE).forEach(r => sel.add(new Option(r, r)));
+}
+function openCheckout(){
+  if(Object.keys(cart).length === 0) return;
+  initRegiones();
+  $co('coError').style.display = 'none';
+  closeDrawer();
+  $co('coModal').classList.add('open');
+  actualizarCheckout(false);
+  $co('coNombre').focus();
+}
+function closeCheckout(){ $co('coModal').classList.remove('open'); }
+
+function setupCheckout(){
+  $co('coClose').addEventListener('click', closeCheckout);
+  $co('coModal').addEventListener('click', e=>{ if(e.target === $co('coModal')) closeCheckout(); });
+  $co('coRegion').addEventListener('change', ()=>{
+    const c = $co('coComuna');
+    c.innerHTML = '<option value="">Elige tu comuna</option>';
+    const lista = CHILE[$co('coRegion').value] || [];
+    lista.forEach(x => c.add(new Option(x, x)));
+    c.disabled = lista.length === 0;
+    if(!lista.length) c.innerHTML = '<option value="">Elige primero la región</option>';
+    touched.region = true; touched.comuna = false;
+    actualizarCheckout(false);
+  });
+  const mapa = { coNombre:'nombre', coTelefono:'telefono', coCorreo:'correo', coRegion:'region', coComuna:'comuna', coDireccion:'direccion' };
+  Object.keys(mapa).forEach(id=>{
+    const el = $co(id);
+    el.addEventListener('input', ()=>actualizarCheckout(false));
+    el.addEventListener('change', ()=>{ touched[mapa[id]] = true; actualizarCheckout(false); });
+    el.addEventListener('blur', ()=>{ touched[mapa[id]] = true; actualizarCheckout(false); });
+  });
+
+  $co('coForm').addEventListener('submit', async (ev)=>{
+    ev.preventDefault();
+    const { d, errores, env } = actualizarCheckout(true);
+    if(Object.keys(errores).length || env.estado !== 'ok') return;
+    const btn = $co('coPay');
+    const box = $co('coError');
+    box.style.display = 'none';
+    btn.disabled = true;
+    btn.textContent = "Conectando con Mercado Pago...";
     try{
-      const items = ids.map(id=>{
-        const p = PRODUCTS.find(pr=>pr.id===Number(id));
-        return { title:p.name, quantity:cart[id], unit_price:p.price };
-      });
+      const items = Object.keys(cart).map(id => ({ id: Number(id), quantity: cart[id] }));
       const res = await fetch(CHECKOUT_API_URL, {
         method:"POST",
         headers:{ "Content-Type":"application/json" },
-        body: JSON.stringify({ items })
+        body: JSON.stringify({ items, cliente: d })
       });
       let data = {};
       try{ data = await res.json(); }catch(e){}
-      if(data.init_point){
-        window.location.href = data.init_point;
-      } else {
-        throw new Error((data.error || "Sin respuesta del servidor") + " [" + res.status + "]");
+      if(data.init_point){ window.location.href = data.init_point; return; }
+      if(data.campos){ Object.keys(data.campos).forEach(k=>touched[k]=true); }
+      if(data.sinStock){
+        try{ await loadProducts(); }catch(e){}
+        renderTabs(); refreshGrids(); renderCart();
       }
+      throw new Error((data.error || "Sin respuesta del servidor") + (data.error ? "" : " [" + res.status + "]"));
     } catch(err){
-      alert("No se pudo iniciar el pago. Intenta de nuevo o usa el pedido por WhatsApp.\n\nDetalle: " + err.message);
-      mpBtn.disabled = false;
-      mpBtn.textContent = "Pagar todo con Mercado Pago";
+      box.textContent = err.message + " Si necesitas ayuda, escríbenos por WhatsApp.";
+      box.style.display = 'block';
+      btn.textContent = "Ir a pagar con Mercado Pago";
+      if(Object.keys(cart).length === 0) closeCheckout(); else actualizarCheckout(true);
     }
+  });
+}
+
+async function loadProducts(){
+  const r = await fetch('/api/productos', { cache:'no-store' });
+  if(!r.ok) throw new Error('productos ' + r.status);
+  const d = await r.json();
+  PRODUCTS = d.productos || [];
+  ENVIO = d.envio || ENVIO;
+  // El carrito nunca puede superar el stock actual
+  Object.keys(cart).forEach(id=>{
+    const p = prod(id);
+    if(!p || p.disponible <= 0) delete cart[id];
+    else if(cart[id] > p.disponible) cart[id] = p.disponible;
+  });
+}
+
+function mostrarResultadoPago(){
+  let estado;
+  try{ estado = new URLSearchParams(location.search).get('pago'); }catch(e){}
+  if(!estado) return;
+  const textos = {
+    ok: ['ok', '¡Gracias por tu compra! Recibimos tu pago. Te contactaremos por WhatsApp o correo para coordinar la entrega.'],
+    pendiente: ['warn', 'Tu pago está pendiente de confirmación. Apenas se apruebe, registraremos tu pedido.'],
+    error: ['err', 'El pago no se completó. No se cobró nada. Puedes intentar de nuevo o escribirnos por WhatsApp.']
   };
+  const t = textos[estado];
+  if(!t) return;
+  if(estado === 'ok'){ cart = {}; renderCart(); refreshGrids(); }
+  const b = document.createElement('div');
+  b.className = 'pay-banner ' + t[0];
+  b.innerHTML = t[1] + '<button type="button" aria-label="Cerrar aviso">Cerrar</button>';
+  b.querySelector('button').onclick = ()=>b.remove();
+  document.body.appendChild(b);
+  try{ history.replaceState(null, '', location.pathname); }catch(e){}
 }
 
 /* Drawer open/close */
@@ -874,10 +1173,19 @@ document.getElementById('openCart').addEventListener('click', openDrawer);
 document.getElementById('closeCart').addEventListener('click', closeDrawer);
 overlay.addEventListener('click', closeDrawer);
 
-renderTabs();
-renderGrid();
-renderXmas();
-renderCart();
+setupCheckout();
+(async function init(){
+  try{ await loadProducts(); }
+  catch(e){
+    PRODUCTS = [];
+    grid.innerHTML = '<p class="load-error">No pudimos cargar el catálogo en este momento. Recarga la página o escríbenos por WhatsApp.</p>';
+  }
+  renderTabs();
+  if(PRODUCTS.length) renderGrid(); else if(!grid.innerHTML.trim()) renderGrid();
+  renderXmas();
+  renderCart();
+  mostrarResultadoPago();
+})();
 
 /* ============================================================
    TEMA NAVIDEÑO — guirnalda de luces y nieve.

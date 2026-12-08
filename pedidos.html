@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Pedidos · Kuri Iti</title>
+<style>
+  :root{--ink:#221f19;--bg:#f6f0e4;--card:#fffaf0;--line:rgba(34,31,25,.14);--gold:#9c6f22;--red:#a4262c;--green:#1f5a45;}
+  *{box-sizing:border-box;margin:0}
+  body{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;background:var(--bg);color:var(--ink);padding:20px 16px 60px;}
+  .wrap{max-width:860px;margin:0 auto;}
+  h1{font-size:1.5rem;margin-bottom:4px;}
+  .sub{color:#6b604d;margin-bottom:18px;font-size:.92rem;}
+  .login{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;}
+  input{flex:1;min-width:180px;padding:11px 12px;border:1.5px solid var(--line);border-radius:8px;font-size:1rem;background:#fff;}
+  button{padding:11px 18px;border:0;border-radius:8px;background:var(--ink);color:#fff;font-weight:600;font-size:1rem;cursor:pointer;}
+  .msg{padding:10px 12px;border-radius:8px;margin-bottom:14px;background:#fde8e6;color:var(--red);display:none;}
+  .order{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px;}
+  .top{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px;}
+  .name{font-weight:700;font-size:1.05rem;}
+  .date{color:#6b604d;font-size:.85rem;}
+  .tot{font-weight:700;color:var(--green);font-size:1.05rem;}
+  .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:10px 20px;font-size:.92rem;}
+  .k{color:#6b604d;font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;}
+  ul{margin:8px 0 0 18px;font-size:.92rem;}
+  .flag{display:inline-block;margin-top:10px;padding:4px 10px;border-radius:999px;background:#fde8e6;color:var(--red);font-size:.8rem;font-weight:700;margin-right:6px;}
+  .rev{background:#fff4d6;border:1.5px solid #d9a93a;border-radius:12px;padding:16px;margin-bottom:18px;}
+  .rev h2{font-size:1.05rem;margin-bottom:4px;}
+  .rev p.s{font-size:.88rem;color:#6b604d;margin-bottom:12px;}
+  .rev-item{display:flex;gap:12px;align-items:center;flex-wrap:wrap;background:#fffaf0;border:1px solid var(--line);border-radius:10px;padding:10px;margin-top:8px;}
+  .rev-item img{width:56px;height:56px;object-fit:cover;border-radius:8px;}
+  .rev-item .t{flex:1;min-width:200px;font-size:.92rem;}
+  .rev-item .t small{color:#6b604d;display:block;}
+  .rev-item button{padding:9px 14px;font-size:.88rem;}
+  .btn-del{background:var(--red);} .btn-keep{background:var(--green);} .btn-ghost{background:#6b604d;}
+  .hid{font-size:.9rem;margin-bottom:18px;color:#4b4333;}
+  a.wa{display:inline-block;margin-top:10px;color:#fff;background:#1fa855;padding:8px 14px;border-radius:8px;text-decoration:none;font-weight:600;font-size:.9rem;}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>Pedidos pagados</h1>
+  <p class="sub">Solo para uso de Kuri Iti. Aquí ves los datos de entrega de cada compra pagada.</p>
+  <form class="login" id="f">
+    <input type="password" id="k" placeholder="Clave de administrador" autocomplete="current-password" required>
+    <button type="submit">Ver pedidos</button>
+  </form>
+  <div class="msg" id="msg"></div>
+  <div id="rev"></div>
+  <div id="list"></div>
+</div>
+<script>
+const $ = (id)=>document.getElementById(id);
+const fmt = n => "$" + Number(n).toLocaleString("es-CL");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+
+let CLAVE = '';
+async function cargar(){
+  $('msg').style.display = 'none';
+  try{
+    const r = await fetch('/api/pedidos', { headers:{ 'x-admin-key': CLAVE } });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || 'Error ' + r.status);
+    renderRevision(d);
+    render(d.pedidos);
+  }catch(err){
+    $('list').innerHTML = ''; $('rev').innerHTML = '';
+    $('msg').textContent = err.message;
+    $('msg').style.display = 'block';
+  }
+}
+$('f').addEventListener('submit', (e)=>{
+  e.preventDefault();
+  CLAVE = $('k').value;
+  $('list').innerHTML = 'Cargando…';
+  cargar();
+});
+
+async function decidir(id, accion){
+  if(accion === 'quitar' && !confirm('¿Quitar este producto de la tienda? Dejará de mostrarse (podrás volver a mostrarlo desde aquí).')) return;
+  try{
+    const r = await fetch('/api/revision', { method:'POST',
+      headers:{ 'Content-Type':'application/json', 'x-admin-key': CLAVE },
+      body: JSON.stringify({ id, accion }) });
+    const d = await r.json();
+    if(!r.ok) throw new Error(d.error || 'Error ' + r.status);
+    cargar();
+  }catch(err){ alert(err.message); }
+}
+
+function renderRevision(d){
+  let h = '';
+  if(d.revisar && d.revisar.length){
+    h += `<div class="rev"><h2>Productos agotados para revisar</h2>
+      <p class="s">Se vendió la única unidad y nadie ha movido nada en más de ${d.diasRevision} días. ¿Los quitamos de la tienda?</p>` +
+      d.revisar.map(x=>`<div class="rev-item">
+        <img src="/${esc(x.img)}" alt="">
+        <div class="t"><strong>${esc(x.name)}</strong>
+          <small>Vendido el ${new Date(x.vendido).toLocaleDateString('es-CL')} · ${x.diasSinMovimiento} días sin movimiento · ${x.consultas} consulta(s) por WhatsApp en total</small></div>
+        <button class="btn-del" onclick="decidir(${x.id},'quitar')">Quitar de la tienda</button>
+        <button class="btn-keep" onclick="decidir(${x.id},'mantener')">Mantener (preguntar en ${d.diasRevision} días)</button>
+      </div>`).join('') + '</div>';
+  }
+  if(d.ocultos && d.ocultos.length){
+    h += `<div class="hid"><strong>Quitados de la tienda:</strong> ` +
+      d.ocultos.map(x=>`${esc(x.name)} <button class="btn-ghost" style="padding:4px 10px;font-size:.8rem" onclick="decidir(${x.id},'restaurar')">Volver a mostrar</button>`).join(' · ') + '</div>';
+  }
+  $('rev').innerHTML = h;
+}
+
+function render(pedidos){
+  if(!pedidos.length){ $('list').innerHTML = '<p>Aún no hay pedidos pagados.</p>'; return; }
+  $('list').innerHTML = pedidos.map(o=>{
+    const c = o.cliente || {};
+    const fecha = new Date(o.pagado || o.creado).toLocaleString('es-CL');
+    const tel = String(c.telefono||'').replace(/\D/g,'');
+    return `<div class="order">
+      <div class="top"><div><div class="name">${esc(c.nombre)}</div><div class="date">${esc(fecha)}</div></div>
+        <div class="tot">${fmt(o.total)}</div></div>
+      <div class="grid">
+        <div><div class="k">Teléfono</div>${esc(c.telefono)}</div>
+        <div><div class="k">Correo</div>${esc(c.correo)}</div>
+        <div><div class="k">Región</div>${esc(c.region)}</div>
+        <div><div class="k">Comuna</div>${esc(c.comuna)}</div>
+        <div><div class="k">Dirección</div>${esc(c.direccion)}</div>
+        <div><div class="k">Envío</div>${o.envio ? fmt(o.envio) : 'Gratis'}</div>
+      </div>
+      <ul>${(o.items||[]).map(i=>`<li>${esc(i.name)} × ${i.quantity} — ${fmt(i.unit_price*i.quantity)}</li>`).join('')}</ul>
+      ${o.sobrevendido ? '<span class="flag">Sin stock suficiente: revisar</span>' : ''}
+      ${o.montoDistinto ? '<span class="flag">Monto pagado distinto al total</span>' : ''}
+      <br><a class="wa" target="_blank" rel="noopener" href="https://wa.me/${tel}">Escribir por WhatsApp</a>
+    </div>`;
+  }).join('');
+}
+</script>
+</body>
+</html>
